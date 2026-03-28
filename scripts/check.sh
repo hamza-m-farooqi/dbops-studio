@@ -15,6 +15,9 @@ echo "🚀 Starting Quality Assurance Checks for DBOps Studio..."
 echo -e "\n🧹 Checking Backend Linting (Ruff)..."
 if [ -d "$API_DIR" ]; then
     cd $API_DIR
+    if [ -f ".venv/bin/activate" ]; then
+        source .venv/bin/activate
+    fi
     if command -v ruff &> /dev/null; then
         ruff check .
         LINT_STATUS=$?
@@ -32,8 +35,11 @@ fi
 echo -e "\n🧪 Running Backend Tests (Pytest)..."
 if [ -d "$API_DIR" ]; then
     cd $API_DIR
+    if [ -f ".venv/bin/activate" ]; then
+        source .venv/bin/activate
+    fi
     if command -v pytest &> /dev/null; then
-        pytest tests/
+        python -m pytest tests/
         TEST_STATUS=$?
     else
         echo -e "${RED}Pytest not found. Skipping...${NC}"
